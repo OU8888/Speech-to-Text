@@ -24,7 +24,8 @@
 `script.js` 最上方的 `CONFIG`：模型、分段長度、同時辨識段數、API 位置。
 
 ## 金鑰
-目前金鑰寫在 `script.js` 裡，只是 base64 編碼，等於公開。要藏到伺服器端請照 `worker/proxy.js` 開頭的步驟部署 Cloudflare Worker。
+金鑰不在網站程式裡。請求會先送到 Cloudflare Worker（`worker/proxy.js`），由它加上存在 Cloudflare 的 `GROQ_API_KEY` 再轉給 Groq，並且只接受 `ALLOWED_ORIGINS` 列出的網址。
+換金鑰時只要到 Cloudflare 更新那個密鑰，網站不用改。
 
 ## 測試
 斷句與去標點的規則有自動測試，調整規則後請執行：

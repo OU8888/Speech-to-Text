@@ -2,13 +2,12 @@
 
 /* ============================================================
  * 設定
- * 之後要把金鑰藏到 Cloudflare Worker：
- *   1. 照 worker/proxy.js 的說明部署
- *   2. 把 apiBase 改成 Worker 網址、apiKey 改成空字串 ''
+ * 金鑰不在這裡：所有請求都送到 Cloudflare Worker（worker/proxy.js），
+ * 由它在伺服器端加上 Groq 金鑰再轉給 Groq，而且只接受這個網站來的請求。
  * ============================================================ */
 const CONFIG = {
-    apiBase: 'https://api.groq.com/openai/v1',
-    apiKey: atob('Z3NrX2RaNGlGTklEQkFncTFNM3BiUnhmV0dkeWIzRllXOEdNVjBXVEdrT2JvNzRVUGs4Y2dOMEM='),
+    apiBase: 'https://speech-to-text.zwxecr159357.workers.dev',
+    apiKey: '',   // 留空。只有在本機直接連 Groq 測試時才暫時填，絕對不要提交
     whisperModel: 'whisper-large-v3-turbo',
     summaryModel: 'openai/gpt-oss-120b',
     correctionModel: 'openai/gpt-oss-20b',

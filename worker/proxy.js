@@ -1,5 +1,5 @@
 /**
- * Cloudflare Worker：把 Groq 金鑰藏在伺服器端（備用，目前網頁還沒有使用）
+ * Cloudflare Worker：把 Groq 金鑰藏在伺服器端（已部署在 speech-to-text.zwxecr159357.workers.dev，網站正在使用）
  *
  * 部署步驟（約 10 分鐘，免費方案即可）：
  * 1. 到 https://console.groq.com/keys 把舊金鑰刪掉、建立一把新的（舊的已經公開在 GitHub 上）。
